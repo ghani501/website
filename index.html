@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Solutions - Professional Business Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --section-bg: #f9f9f9;
+            --card-bg: #ffffff;
+            --border-color: #dddddd;
+        }
+        
+        /* Dark Mode Variables */
+        .dark-mode {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --bg-color: #1a1a1a;
+            --text-color: #ffffff;
+            --section-bg: #2d2d2d;
+            --card-bg: #3d3d3d;
+            --border-color: #555555;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background: #c0392b;
+        }
+        
+        .btn-login {
+            background: #27ae60;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-login:hover {
+            background: #219653;
+        }
+        
+        .theme-toggle {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 15px;
+        }
+        
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .section-title p {
+            color: var(--text-color);
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('IMG-1.JPG');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 180px 0 100px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-color);
+            opacity: 0.9;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Activities Section */
+        .activities {
+            background: var(--section-bg);
+        }
+        
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .activity-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .activity-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .activity-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .activity-card:hover .activity-image img {
+            transform: scale(1.1);
+        }
+        
+        .activity-content {
+            padding: 25px;
+        }
+        
+        .activity-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .activity-content p {
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+        
+        .activity-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-method {
+            width: 50px;
+            height: 30px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        .payment-method.visa {
+            background: #1a1f71;
+        }
+        
+        .payment-method.paypal {
+            background: #003087;
+        }
+        
+        .payment-method.ccp {
+            background: #d90000;
+        }
+        
+        /* Sign Up Section */
+        .signup {
+            background: var(--section-bg);
+        }
+        
+        .signup-container {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .signup-info {
+            flex: 1;
+        }
+        
+        .signup-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .signup-info p {
+            margin-bottom: 30px;
+            color: var(--text-color);
+            opacity: 0.9;
+        }
+        
+        .signup-details {
+            margin-bottom: 30px;
+        }
+        
+        .signup-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .signup-icon {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        .signup-form {
+            flex: 1;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+            color: var(--text-color);
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .camera-container {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        #video {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+        }
+        
+        #capture-btn {
+            margin-top: 10px;
+        }
+        
+        #canvas {
+            display: none;
+        }
+        
+        .photo-preview {
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        #photo-preview {
+            max-width: 200px;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .health-question {
+            margin-bottom: 20px;
+        }
+        
+        .health-question label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .yes-no-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .yes-no-btn {
+            flex: 1;
+            padding: 10px;
+            background: var(--section-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            color: var(--text-color);
+        }
+        
+        .yes-no-btn:hover {
+            background: var(--card-bg);
+        }
+        
+        .yes-no-btn.selected {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+        
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            border: 1px solid var(--border-color);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+        
+        .user-data {
+            background: var(--section-bg);
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: none;
+            border: 1px solid var(--border-color);
+        }
+        
+        .user-data h4 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .user-data p {
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+        
+        .footer-col p {
+            margin-bottom: 20px;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .signup-container {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--card-bg);
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+                padding: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .signup-form {
+                padding: 30px 20px;
+            }
+            
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#home" class="logo-container">
+    <img src="IMG-3.JPG" alt="Prime Solutions Logo" class="logo-img">
+</a>
+            <div class="mobile-menu">☰</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#activities">Activities</a></li>
+                    <li><a href="#signup">Sign Up</a></li>
+                    <li><a href="#" class="btn btn-login" id="login-btn">Log In</a></li>
+                    <li>
+                        <button class="theme-toggle" id="theme-toggle">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Log In</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Log In</button>
+            </form>
+            <div class="user-data" id="user-data">
+                <h4>Your Information</h4>
+                <p><strong>Name:</strong> <span id="data-name"></span></p>
+                <p><strong>Age:</strong> <span id="data-age"></span></p>
+                <p><strong>Height:</strong> <span id="data-height"></span> cm</p>
+                <p><strong>Email:</strong> <span id="data-email"></span></p>
+                <p><strong>Health Problems:</strong> <span id="data-health"></span></p>
+                <p><strong>Body Scars:</strong> <span id="data-scars"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Flight Attendant and Travel School</h1>
+            <p>Your new career in travel starts now.</p>
+            <a href="#signup" class="btn">Sign Up</a>
+            <a href="#activities" class="btn btn-accent">Our Activities</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+                <p>Learn more about our company and what makes us different</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>We Help You to Succeed</h3>
+                    <p>Get trained online or in-person to become ready for careers in the travel industry.  The training programs at The Travel Academy teach fundamental, in-demand skills our students take with them into the workforce.  Whether your goal is to become a flight attendant</p>
+                    <p></p>
+                    <p></p>
+                    <a href="#signup" class="btn">Sign Up</a>
+                </div>
+                <div class="about-image">
+                    <img src="IMG-2.JPG" alt="Our Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section class="activities" id="activities">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Activities</h2>
+                <p>Discover our premium business services with flexible payment options</p>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-image">
+                        <img src="IMG-4.JPG" alt="Business Consulting">
+                    </div>
+                    <div class="activity-content">
+                        <h3>Preparing for the job</h3>
+                        <p>Emergency training and safety procedures including CPR and AED training modeled after FAA & US Coastguard crew requirements
+Test preparation, coaching</p>
+                        <div class="activity-price">$299/month</div>
+                        <div class="payment-methods">
+                            <div class="payment-method visa"><i class="fab fa-cc-visa"></i></div>
+                            <div class="payment-method paypal"><i class="fab fa-cc-paypal"></i></div>
+                            <div class="payment-method ccp"><i class="fas fa-credit-card"></i></div>
+                        </div>
+                        <a href="#signup" class="btn">Get Started</a>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-image">
+                        <img src="IMG-5.JPG" alt="Financial Services">
+                    </div>
+                    <div class="activity-content">
+                        <h3>Become a flight attendant</h3>
+                        <p>Confidence building Interviewing etiquette and professional development Utilizing hands on training and past work experiences in an interview setting.</p>
+                        <div class="activity-price">$199/month</div>
+                        <div class="payment-methods">
+                            <div class="payment-method visa"><i class="fab fa-cc-visa"></i></div>
+                            <div class="payment-method paypal"><i class="fab fa-cc-paypal"></i></div>
+                            <div class="payment-method ccp"><i class="fas fa-credit-card"></i></div>
+                        </div>
+                        <a href="#signup" class="btn">Get Started</a>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-image">
+                        <img src="IMG-6.JPEG" alt="IT Solutions">
+                    </div>
+                    <div class="activity-content">
+                        <h3>IT Solutions</h3>
+                        <p>Although there are many tourism career options available to our students, our program covers five core areas in-depth</p>
+                        <div class="activity-price">$399/month</div>
+                        <div class="payment-methods">
+                            <div class="payment-method visa"><i class="fab fa-cc-visa"></i></div>
+                            <div class="payment-method paypal"><i class="fab fa-cc-paypal"></i></div>
+                            <div class="payment-method ccp"><i class="fas fa-credit-card"></i></div>
+                        </div>
+                        <a href="#signup" class="btn">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sign Up Section -->
+    <section class="signup" id="signup">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sign Up</h2>
+                <p>Create your account to access our premium services</p>
+            </div>
+            <div class="signup-container">
+                <div class="signup-info">
+                    <h3>Join Our Community</h3>
+                    <p>Sign up today to get access to our exclusive business resources, tools, and expert advice.</p>
+                    <div class="signup-details">
+                        <div class="signup-item">
+                            <div class="signup-icon">📋</div>
+                            <div>
+                                <h4>Complete Profile</h4>
+                                <p>Fill in your details to create a personalized experience</p>
+                            </div>
+                        </div>
+                        <div class="signup-item">
+                            <div class="signup-icon">🔒</div>
+                            <div>
+                                <h4>Secure & Private</h4>
+                                <p>Your information is protected with advanced security measures</p>
+                            </div>
+                        </div>
+                        <div class="signup-item">
+                            <div class="signup-icon">🚀</div>
+                            <div>
+                                <h4>Get Started Fast</h4>
+                                <p>Access our services immediately after registration</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="signup-form">
+                    <form id="signupForm">
+                        <div class="form-group">
+                            <label for="fullname">Full Name *</label>
+                            <input type="text" id="fullname" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age *</label>
+                            <input type="number" id="age" class="form-control" min="18" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height (cm) *</label>
+                            <input type="number" id="height" class="form-control" min="100" max="250" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password *</label>
+                            <input type="password" id="password" class="form-control" required>
+                        </div>
+                        
+                        <div class="health-question">
+                            <label>Do you have any health problems? *</label>
+                            <div class="yes-no-buttons">
+                                <div class="yes-no-btn" data-value="yes">Yes</div>
+                                <div class="yes-no-btn" data-value="no">No</div>
+                            </div>
+                            <input type="hidden" id="health-problems" required>
+                        </div>
+                        
+                        <div class="health-question">
+                            <label>Do you have any scars or marks on your body? *</label>
+                            <div class="yes-no-buttons">
+                                <div class="yes-no-btn" data-value="yes">Yes</div>
+                                <div class="yes-no-btn" data-value="no">No</div>
+                            </div>
+                            <input type="hidden" id="body-scars" required>
+                        </div>
+                        
+                        <div class="camera-container">
+                            <label>Take Your Photo *</label>
+                            <video id="video" autoplay></video>
+                            <button type="button" id="capture-btn" class="btn">Capture Photo</button>
+                            <canvas id="canvas"></canvas>
+                            <div class="photo-preview">
+                                <img id="photo-preview" src="" alt="Your photo">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%;">Complete Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#activities">Activities</a></li>
+                        <li><a href="#signup">Sign Up</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Our Activities</h3>
+                    <ul class="footer-links">
+                        <li><a href="#activities">Preparing for the job</a></li>
+                        <li><a href="#activities">Become a flight attendant</a></li>
+                        <li><a href="#activities">IT Solutions</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Academy Travel. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Check for saved theme preference or use default
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu after clicking a link
+                    document.querySelector('nav ul').classList.remove('active');
+                }
+            });
+        });
+
+        // Camera functionality
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const captureBtn = document.getElementById('capture-btn');
+        const photoPreview = document.getElementById('photo-preview');
+        const context = canvas.getContext('2d');
+        
+        // Access the camera
+        if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(function(stream) {
+                    video.srcObject = stream;
+                })
+                .catch(function(error) {
+                    console.error("Camera error: ", error);
+                    alert("Unable to access camera. Please check permissions.");
+                });
+        }
+        
+        // Capture photo
+        captureBtn.addEventListener('click', function() {
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const dataURL = canvas.toDataURL('image/png');
+            photoPreview.src = dataURL;
+            photoPreview.style.display = 'block';
+        });
+
+        // Yes/No button functionality
+        document.querySelectorAll('.yes-no-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const parent = this.parentElement;
+                const hiddenInput = parent.nextElementSibling;
+                
+                // Remove selected class from all buttons in this group
+                parent.querySelectorAll('.yes-no-btn').forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked button
+                this.classList.add('selected');
+                
+                // Update hidden input value
+                hiddenInput.value = this.getAttribute('data-value');
+            });
+        });
+
+        // Form Submission
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check if photo was taken
+            if(!photoPreview.src || photoPreview.src === '') {
+                alert('Please take a photo before submitting.');
+                return;
+            }
+            
+            // Check if health questions are answered
+            const healthProblems = document.getElementById('health-problems').value;
+            const bodyScars = document.getElementById('body-scars').value;
+            
+            if(!healthProblems || !bodyScars) {
+                alert('Please answer all health questions.');
+                return;
+            }
+            
+            // Gather form data
+            const userData = {
+                fullname: document.getElementById('fullname').value,
+                age: document.getElementById('age').value,
+                height: document.getElementById('height').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                healthProblems: healthProblems,
+                bodyScars: bodyScars,
+                photo: photoPreview.src
+            };
+            
+            // Save user data
+            let users = JSON.parse(localStorage.getItem('primeSolutionsUsers')) || [];
+            users.push(userData);
+            localStorage.setItem('primeSolutionsUsers', JSON.stringify(users));
+            
+            alert('Thank you for signing up! Your account has been created successfully.');
+            this.reset();
+            photoPreview.style.display = 'none';
+            
+            // Reset yes/no buttons
+            document.querySelectorAll('.yes-no-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+        });
+    </script>
+</body>
+</html>
